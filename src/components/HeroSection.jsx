@@ -176,7 +176,7 @@ export default function HeroSection({ onViewWork, onHireMe, onOpenResume }) {
           initial={{ opacity: 0, y: 46, scale: 0.93 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute bottom-5 xl:bottom-7 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center justify-end"
+          className="pointer-events-none absolute bottom-3 xl:bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center justify-end"
         >
           {/* Subtle grounded breathing motion so feet stay firmly planted */}
           <motion.img
@@ -185,18 +185,18 @@ export default function HeroSection({ onViewWork, onHireMe, onOpenResume }) {
             animate={{ scaleY: [1, 1.006, 1] }}
             transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
             style={{ transformOrigin: 'bottom center' }}
-            className="relative z-10 h-[clamp(450px,74svh,620px)] w-auto max-w-none object-contain select-none drop-shadow-[0_18px_30px_rgba(6,78,59,0.22)] dark:drop-shadow-[0_22px_40px_rgba(0,0,0,0.58)]"
+            className="relative z-10 h-[clamp(500px,81svh,720px)] w-auto max-w-none object-contain select-none drop-shadow-[0_18px_30px_rgba(6,78,59,0.22)] dark:drop-shadow-[0_22px_40px_rgba(0,0,0,0.58)]"
           />
 
           {/* Realistic dual-layer elliptical ground contact shadow under shoes */}
           <div
             aria-hidden="true"
-            className="relative z-0 -mt-4 flex flex-col items-center pointer-events-none"
+            className="relative z-0 -mt-5 flex flex-col items-center pointer-events-none"
           >
             {/* Tight dark contact core directly beneath sneakers */}
-            <div className="h-3.5 w-[170px] xl:w-[195px] rounded-full bg-[#06291D]/45 dark:bg-black/75 blur-[6px]" />
+            <div className="h-3.5 w-[185px] xl:w-[215px] rounded-full bg-[#06291D]/45 dark:bg-black/75 blur-[6px]" />
             {/* Wide soft ambient floor shadow */}
-            <div className="-mt-2.5 h-5.5 w-[245px] xl:w-[285px] rounded-full bg-[#064E3B]/26 dark:bg-black/55 blur-[14px]" />
+            <div className="-mt-2.5 h-5 w-[270px] xl:w-[310px] rounded-full bg-[#064E3B]/26 dark:bg-black/55 blur-[14px]" />
           </div>
         </motion.div>
 
