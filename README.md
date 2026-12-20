@@ -1,16 +1,43 @@
-# React + Vite
+# Fakruddin Khan — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio website for **Fakruddin Khan**, B.Tech Computer Engineering student at Sanjivani College of Engineering (SPPU), Kopargaon — showcasing full-stack web applications, IoT hardware systems, AI/ML & quantum projects, education, achievements, and experience.
 
-Currently, two official plugins are available:
+### Live Demo
+**https://fakruddin-khan-portfolio.vercel.app**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Sections & Pages
+- **Home** — Editorial emerald hero with floating orbital badges, typewriter roles, marquee ticker, skills overview, featured work, about preview, contact banner, and contact form.
+- **Work (`#work-page`)** — Filterable project gallery, prototypes, and academic labs with interactive project detail modals.
+- **About Me (`#about-me`)** — Full bio, animated portrait orb, engineering mindset, areas of interest, and development process.
+- **Technical Skills (`#skills-page`)** — 10-domain filterable & searchable technology ecosystem connected to real projects.
+- **Education (`#education-page`)** — Academic records (B.Tech CGPA 9.26, MHT-CET 94.95%ile, HSC, SSC), interactive degree progression timeline, and core CS interests.
+- **Achievements & Certifications (`#achievements-page`)** — 16 verified credentials across Sem 2–Sem 5 with category/semester filters, search, lightbox preview modal, and direct PDF links.
+- **Experience (`#experience-page`)** — Career foundation, milestones timeline, hands-on project highlights, and professional growth habits.
+- **Resume Modal** — Instant preview modal with 1-click PDF download (`Fakruddin_Khan_Resume.pdf`) and new-tab viewer.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
+- **React 19** + **Vite 8**
+- **Tailwind CSS v4** (Light & Dark Emerald Editorial theme)
+- **Framer Motion**
+- **Lucide React**
+- Deployed on **Vercel**
 
-## Expanding the Oxlint configuration
+## Local Development
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Build & Lint
+```bash
+npm run lint
+npm run build
+```
+
+## Connect
+- **Website:** https://fakruddin-khan-portfolio.vercel.app
+- **GitHub:** https://github.com/Fakruddin-Coder
+- **LinkedIn:** https://www.linkedin.com/in/fakruddin-khan-6a6b7333a
+- **Email:** fakruddin.khan1028@gmail.com
