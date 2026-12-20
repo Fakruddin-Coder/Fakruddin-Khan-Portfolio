@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif-editorial: "Playfair Display", "Instrument Serif", Georgia, serif;
+  --font-serif-display: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-emerald-brand: #059669;
+  --color-emerald-deep: #064E3B;
+  --color-emerald-mint: #10B981;
+  --color-emerald-glow: rgba(16, 185, 129, 0.25);
+
+  --color-light-bg: #F4F9F6;
+  --color-light-surface: #FFFFFF;
+  --color-dark-bg: #0D1311;
+  --color-dark-surface: #141C19;
+}
+
+:root {
+  --bg-primary: #F4F9F6;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --text-primary: #0B1914;
+  --text-secondary: #435A52;
+  --text-muted: #6A8078;
+  --border-subtle: rgba(6, 78, 59, 0.1);
+  --border-strong: rgba(5, 150, 105, 0.28);
+  --orb-core: #10B981;
+  --orb-mid: #059669;
+  --orb-edge: rgba(16, 185, 129, 0);
+}
+
+.dark {
+  --bg-primary: #0D1311;
+  --bg-surface: #141C19;
+  --bg-elevated: rgba(20, 28, 25, 0.8);
+  --text-primary: #F1F8F5;
+  --text-secondary: #A9BCB4;
+  --text-muted: #768D84;
+  --border-subtle: rgba(16, 185, 129, 0.14);
+  --border-strong: rgba(16, 185, 129, 0.4);
+  --orb-core: #10B981;
+  --orb-mid: #059669;
+  --orb-edge: rgba(16, 185, 129, 0);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Hide native cursor only on desktop devices with fine pointer when custom cursor is active */
+  @media (pointer: fine) and (hover: hover) {
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button,
+    body.has-custom-cursor [role="button"] {
+      cursor: none !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-display-serif {
+  font-family: var(--font-serif-display);
+}
+
+/* Soft film/paper grain overlay for editorial polish */
+.editorial-grain {
+  background-image: radial-gradient(rgba(6, 78, 59, 0.04) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.dark .editorial-grain {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.04) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Emerald glow utility */
+.emerald-shadow {
+  box-shadow: 0 20px 50px -15px rgba(5, 150, 105, 0.25),
+              0 4px 16px -4px rgba(6, 78, 59, 0.12);
+}
+
+.dark .emerald-shadow {
+  box-shadow: 0 20px 60px -15px rgba(16, 185, 129, 0.28),
+              0 4px 18px -4px rgba(0, 0, 0, 0.45);
+}
+
+.emerald-orb-glow {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(110, 231, 183, 0.92) 0%,
+    rgba(16, 185, 129, 0.85) 36%,
+    rgba(5, 150, 105, 0.58) 60%,
+    rgba(6, 78, 59, 0.14) 78%,
+    rgba(16, 185, 129, 0) 100%
+  );
+}
+
+.dark .emerald-orb-glow {
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(52, 211, 153, 0.95) 0%,
+    rgba(16, 185, 129, 0.82) 34%,
+    rgba(5, 150, 105, 0.5) 58%,
+    rgba(6, 78, 59, 0.12) 78%,
+    rgba(16, 185, 129, 0) 100%
+  );
+}
+
+/* Subtle pulsing orb keyframes */
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.animate-orb-pulse {
+  animation: orbPulse 6.5s ease-in-out infinite;
+}
+
+/* Smooth infinite dual-direction marquee */
+@keyframes marqueeLeft {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0%, 0, 0); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeLeft 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeRight 40s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
+
+/* Subtle shimmer for accent text */
+.text-emerald-gradient {
+  background: linear-gradient(135deg, #059669 0%, #10B981 55%, #064E3B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-emerald-gradient {
+  background: linear-gradient(135deg, #6EE7B7 0%, #10B981 55%, #059669 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(16, 185, 129, 0.28);
+  color: inherit;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(5, 150, 105, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 150, 105, 0.65);
+}
